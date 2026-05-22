@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم الأحلام ✨</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at top,#1a1f4f,#0b1026,#000);
+  color:white;
+}
+
+/* نجوم متحركة */
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  opacity:0.6;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:0.2; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.5);}
+}
+
+/* الشاشة الرئيسية */
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.active{
+  display:flex;
+}
+
+/* عنوان */
+h1{
+  font-size:24px;
+  margin-bottom:20px;
+  text-shadow:0 0 10px #fff;
+}
+
+/* الكروت */
+.card{
+  width:80%;
+  padding:15px;
+  margin:10px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 0 15px rgba(255,255,255,0.1);
+}
+
+.card:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+/* ألوان */
+.blue{border:2px solid #4aa3ff;}
+.purple{border:2px solid #8a4dff;}
+.pink{border:2px solid #ff5fa2;}
+.gray{border:2px solid #cfd8dc;}
+
+/* زر الرجوع */
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#ffffff20;
+  color:white;
+}
+
+/* بوابة الدخول */
+.portal{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background: radial-gradient(circle,#ffffff30,#4aa3ff30,#00000000);
+  box-shadow:0 0 30px #4aa3ff;
+  animation: float 3s infinite ease-in-out;
+  margin-bottom:20px;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+/* انتقال */
+.fade{
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- نجوم -->
+<script>
+for(let i=0;i<120;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- الصفحة الرئيسية -->
+<div id="home" class="page active fade">
+  <div class="portal"></div>
+  <h1>🌌 عالم الأحلام التفاعلي</h1>
+
+  <div class="card blue" onclick="openDream('هادئ','راحة وسكون 🌊')">🌙 حلم هادئ</div>
+  <div class="card purple" onclick="openDream('غامض','طريق مجهول 🌫️')">🌪️ حلم غامض</div>
+  <div class="card pink" onclick="openDream('سعيد','فرح وألوان 🌸')">🌸 حلم سعيد</div>
+  <div class="card gray" onclick="openDream('متكرر','ذكريات تتكرر 🕰️')">🕰️ حلم متكرر</div>
+</div>
+
+<!-- صفحة الحلم -->
+<div id="dream" class="page">
+  <h1 id="title"></h1>
+  <p id="desc"></p>
+  <button onclick="goHome()">رجوع</button>
+</div>
+
+<script>
+let sound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a1f5f3.mp3?filename=soft-dreamy-ambient-110397.mp3");
+
+// فتح حلم
+function openDream(title,desc){
+  document.getElementById("home").classList.remove("active");
+  document.getElementById("dream").classList.add("active");
+
+  document.getElementById("title").innerText="✨ حلم " + title;
+  document.getElementById("desc").innerText=desc;
+
+  document.getElementById("dream").classList.add("fade");
+
+  // صوت (اختياري)
+  sound.volume=0.3;
+  sound.play();
+}
+
+// الرجوع
+function goHome(){
+  document.getElementById("dream").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+}
+</script>
+
+</body>
+</html>
